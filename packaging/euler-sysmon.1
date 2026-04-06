@@ -1,0 +1,114 @@
+.\" euler-sysmon man page
+.\" Generated for euler-sysmon v1.0.0
+.TH EULER-SYSMON 1 "April 2026" "euler-sysmon 1.0.0" "User Commands"
+.SH NAME
+euler-sysmon \- a lightweight system monitoring tool for openEuler
+.SH SYNOPSIS
+.B euler-sysmon
+[\fICOMMAND\fR] [\fIOPTIONS\fR]
+.SH DESCRIPTION
+.B euler-sysmon
+is a lightweight, zero-dependency system monitoring command-line tool
+designed for openEuler. It provides quick access to system, CPU, memory,
+and disk information in both human-readable and JSON formats.
+.SH COMMANDS
+.TP
+.B all
+Show all system information (default when no command is specified).
+.TP
+.BR sysinfo " (" sys ", " info ")"
+Show basic system information including hostname, OS, kernel, and uptime.
+.TP
+.B cpu
+Show CPU information including model, core count, usage, and load averages.
+.TP
+.BR memory " (" mem ")"
+Show memory and swap usage information.
+.TP
+.BR disk " (" df ")"
+Show disk usage for real filesystems.
+.TP
+.BR version " (" ver ")"
+Show version information.
+.TP
+.B help
+Show help message.
+.SH OPTIONS
+.TP
+.BR \-f ", " \-\-format " " \fItext\fR|\fIjson\fR
+Set output format. Default is \fItext\fR.
+.TP
+.BR \-w ", " \-\-watch " [" \fIseconds\fR "]"
+Enable watch mode with optional refresh interval (default: 2 seconds).
+Press Ctrl+C to exit.
+.TP
+.BR \-n ", " \-\-no\-color
+Disable colored output. Colors are automatically disabled when output
+is piped or when the NO_COLOR environment variable is set.
+.TP
+.BR \-h ", " \-\-help
+Show help message and exit.
+.TP
+.BR \-v ", " \-\-version
+Show version information and exit.
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+When set, disables colored output (see https://no-color.org/).
+.TP
+.B EULER_SYSMON_CONFIG
+Path to custom configuration file (default: /etc/euler-sysmon/config).
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+General error.
+.TP
+.B 2
+Invalid argument or unknown command.
+.TP
+.B 3
+Permission denied.
+.TP
+.B 4
+Required dependency not found.
+.TP
+.B 5
+System information collection failed.
+.SH EXAMPLES
+.TP
+Show all system information:
+.B euler-sysmon
+.TP
+Show CPU information only:
+.B euler-sysmon cpu
+.TP
+Show memory info in JSON format:
+.B euler-sysmon -f json mem
+.TP
+Watch all information with 5-second interval:
+.B euler-sysmon --watch 5
+.TP
+Pipe JSON output to jq:
+.B euler-sysmon -f json | jq '.euler_sysmon.data.cpu'
+.SH FILES
+.TP
+.I /etc/euler-sysmon/config
+System-wide configuration file.
+.TP
+.I /usr/lib/euler-sysmon/
+Library modules directory.
+.SH BUGS
+Report bugs at https://gitee.com/openeuler/euler-sysmon/issues
+.SH AUTHOR
+SDD Demo Project
+.SH LICENSE
+MIT License
+.SH SEE ALSO
+.BR top (1),
+.BR htop (1),
+.BR free (1),
+.BR df (1),
+.BR uname (1)
